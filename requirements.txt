@@ -1,0 +1,3 @@
+# Runtime (only needed when talking to real hardware / the live viewer)
+pyserial>=3.5        # sensors/api/radar.py - IWR1843 UART access
+pillow>=10.0         # sync/bridge/bridge_view.py - browser live view (optional)

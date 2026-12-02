@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build output (sync/bridge: `make`)
+sync/bridge/bridge_rx
+sync/bridge/bridge_rx.exe
+sync/bridge/bridge_rx_asan
+sensors/mmwave/bringup/mmwave_stage1_raw_uart
+
+# Bridge runtime output (grows ~10 MB/min) and logs
+sync/bridge/out/
+sync/bridge/stats.txt
+sync/bridge/*.log
+
+# Raw sensor recordings, captures, videos, models: never committed.
+# (Small curated samples live in data/ and recording/samples/.)
+captures/
+logs/
+models/
+maps/
+*.mp4
+*.m4v
+*.avi
+*.onnx
+*.pt
+*.engine
