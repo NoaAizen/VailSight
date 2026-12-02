@@ -38,7 +38,7 @@ flowchart LR
         RX --> CLK --> API
         RADAR --> API
     end
-    RAD["TI IWR1843<br/>mmWave radar"] -- "UART 921600" --> RADAR
+    RAD["TI IWR1843<br/>mmWave radar"] -- "USB" --> RADAR
     TX -- "USB" --> RX
     API --> FUS["Team fusion / tracking /<br/>navigation code<br/>(not in this repo)"]
 ```
@@ -47,7 +47,7 @@ flowchart LR
 
 | Component | Part | Connected to |
 |---|---|---|
-| mmWave radar | TI IWR1843 (IWR1843BOOST) | Jetson, over UART (921600 baud data port, 115200 CLI port) |
+| mmWave radar | TI IWR1843 (IWR1843BOOST) | Jetson, over USB (XDS110 virtual serial ports) |
 | Thermal camera | FLIR Lepton, 160x120 radiometric | OpenMV N6 |
 | RGB camera | RGB sensor on the N6 (JPEG frames) | OpenMV N6 |
 | IMU | IMU on the N6 board, sampled at 200 Hz | OpenMV N6 |
@@ -77,6 +77,7 @@ Everything below is code in this repository.
 - `mmwave_parser.py` (frame sync + TLV parsing for the IWR1843), `radar_feed.py` (detections, ego-velocity from static returns by least squares, health flags) and `replay.py` (feeds a recorded raw stream back through the parser).
 - A recorded walking experiment (`data/recordings/aliasing_walk_20260810/`) is used as a deterministic replay fixture. It documents a real Doppler-velocity **aliasing** event and why a naive unfold fails - see its [ANALYSIS.md](data/recordings/aliasing_walk_20260810/ANALYSIS.md).
 - A test suite for the parser, feed and replay: frame sync, TLV parsing, physics invariants and replay determinism (see [Running the tests](#running-the-tests)).
+- The radar connects to the Jetson over USB (the board's XDS110 exposes it as virtual serial ports; 921600-baud data port). Routing the radar's UART to the OpenMV N6 was planned and bring-up tools were written, but that path was deferred because the N6's UART has no DMA and could drop bytes while the cameras run.
 
 The radar-to-RGB calibration day, which I ran, is described in the next section.
 
@@ -119,7 +120,7 @@ Full day notes: [calibration/results/README.md](calibration/results/README.md).
 
 ```
 sensors/
-  mmwave/     IWR1843 parser, radar feed, replay, radar .cfg files, UART bring-up tools
+  mmwave/     IWR1843 parser, radar feed, replay, radar .cfg files, radar bring-up tools
   api/        Rig: radar, IMU, thermal and GNSS-stub API on one shared clock
 sync/
   clock.py    shared_clock_ms() and N6ClockMap
@@ -166,7 +167,7 @@ Developed as a team project in the MAFAT B.U.I.L.D competition (2026).
 
 ## Tech stack
 
-Python - C - MicroPython - Linux - NVIDIA Jetson - OpenMV N6 (STM32N6) - TI IWR1843 mmWave radar - FLIR Lepton - OpenCV `solvePnP` (team calibration solver) - pytest - sensor fusion - clock synchronisation - UART/USB serial protocols
+Python - C - MicroPython - Linux - NVIDIA Jetson - OpenMV N6 (STM32N6) - TI IWR1843 mmWave radar - FLIR Lepton - OpenCV `solvePnP` (team calibration solver) - pytest - sensor fusion - clock synchronisation - USB serial protocols
 
 ## Limitations
 
