@@ -4,6 +4,8 @@
 
 ValiSight is a multi-sensor perception and navigation system. It fuses a **mmWave radar, an IMU, a thermal camera and an RGB camera**, running on an **NVIDIA Jetson** and an **OpenMV N6** board.
 
+This repository is my part of the project. The full ValiSight system, including fusion, tracking and navigation, is described in a separate README for the whole team project.
+
 **This repository contains the part I built (Noa Aizen):** the layer that gets every sensor onto the Jetson on **one shared clock**, the API and recording tools the rest of the team consumed, the mmWave parser/replay and its test suite, and the hands-on **radar-to-RGB calibration** data collection. The team's fusion, tracking, navigation and AI-detection code is **not** part of this repository.
 
 ## Contents
@@ -125,7 +127,7 @@ sync/
 recording/    imu_holds.py and a real IMU sample recording
 calibration/results/   2026-08-18 radar-RGB calibration data and results
 data/recordings/       recorded radar walk used as a replay fixture
-tests/                 94 pytest tests
+tests/                 98 pytest tests (94 on Windows; 2 pty modules need Linux)
 ```
 
 ## Install
@@ -156,8 +158,8 @@ Replay without hardware: `sync/bridge/bridge_rx <recording.bin> -o out/` replays
 pytest
 ```
 
-- **94 tests, none of them need hardware.** They use synthetic frames and the recorded replay data in `data/`.
-- On Windows `pytest` reports **94 passed, 2 skipped**. The two skipped modules (`tests/bridge/test_bridge_rx_pty.py` and `tests/mmwave/test_stage1_pty.py`) drive C programs through a pseudo-terminal, so **they must be run on Linux** (they need `gcc`, and `zlib` headers for `bridge_rx`). On Linux plain `pytest` builds the C programs itself; `make -C sync/bridge test` runs the bridge tests.
+- **98 tests on Linux (on Windows 94 pass and 2 pty modules are skipped); none of them need hardware.** They use synthetic frames and the recorded replay data in `data/`.
+- On Linux: 98 passed (including the pty tests). On Windows: 94 passed, 2 skipped (the pty tests need Linux).
 
 ## Team
 
