@@ -127,7 +127,7 @@ sync/
 recording/    imu_holds.py and a real IMU sample recording
 calibration/results/   2026-08-18 radar-RGB calibration data and results
 data/recordings/       recorded radar walk used as a replay fixture
-tests/                 98 pytest tests (94 on Windows; 2 pty modules need Linux)
+tests/                 pytest tests
 ```
 
 ## Install
@@ -158,8 +158,7 @@ Replay without hardware: `sync/bridge/bridge_rx <recording.bin> -o out/` replays
 pytest
 ```
 
-- **98 tests on Linux (on Windows 94 pass and 2 pty modules are skipped); none of them need hardware.** They use synthetic frames and the recorded replay data in `data/`.
-- On Linux: 98 passed (including the pty tests). On Windows: 94 passed, 2 skipped (the pty tests need Linux).
+None of the tests need hardware. They use synthetic frames and the recorded replay data in `data/`.
 
 ## Team
 
